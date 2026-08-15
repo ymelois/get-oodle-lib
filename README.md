@@ -1,9 +1,12 @@
+
+
 # get-oodle-lib
 
 A library for getting the oodle library from Unreal Engine source code.
 
 ## Dependencies
 
+- Python 3.11 or newer
 - `Commit.gitdeps.xml` file from Unreal Engine source code (found [here](https://github.com/EpicGames/UnrealEngine/blob/release/Engine/Build/Commit.gitdeps.xml)) which access can be granted by following the instructions at https://github.com/EpicGames/Signup.
 
 ## Install
@@ -31,7 +34,7 @@ positional arguments:
   gitdeps               Path to Commit.gitdeps.xml
 
 options:
-  -h, --help            show this help message and exit
+  -h, --help            show help message and exit
   -p, --platform {windows,linux,mac}
                         Target platform to download the Oodle library for
   -o, --output OUTPUT   Path to output directory
