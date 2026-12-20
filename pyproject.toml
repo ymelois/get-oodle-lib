@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/sehnryr/get-oodle-lib"
+Repository = "https://tangled.org/youn.dev/get-oodle-lib"
 
 [project.scripts]
 get-oodle-lib = "get_oodle_lib.__main__:main"

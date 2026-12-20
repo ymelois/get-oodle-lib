@@ -9,14 +9,14 @@ A library for getting the oodle library from Unreal Engine source code.
 ## Install
 
 ```bash
-# Install it either from PyPI or GitHub
+# Install it either from PyPI or Tangled
 uv tool install get_oodle_lib@latest
-uv tool install git+https://github.com/sehnryr/get-oodle-lib
+uv tool install git+https://tangled.org/youn.dev/get-oodle-lib
 # then run
 get_oodle_lib --help
 # Or use uvx
 uvx get_oodle_lib@latest --help
-uvx --from git+https://github.com/sehnryr/get-oodle-lib get-oodle-lib --help
+uvx --from git+https://tangled.org/youn.dev/get-oodle-lib get-oodle-lib --help
 ```
 
 ## Usage
