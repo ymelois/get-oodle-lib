@@ -1,0 +1,32 @@
+when:
+  - event: push
+    branch: "**"
+  - event: push
+    tag: "**"
+
+engine: microvm
+image: nixos
+
+clone:
+  skip: true
+
+steps:
+  - name: Mirror to GitHub
+    command: |
+      set -eu
+
+      mkdir -p ~/.ssh
+      chmod 700 ~/.ssh
+
+      printf '%s\n' "$GITHUB_DEPLOY_KEY" > ~/.ssh/id_ed25519
+      chmod 600 ~/.ssh/id_ed25519
+
+      echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > ~/.ssh/known_hosts
+
+      git clone --bare "$TANGLED_REPO_URL" mirror.git
+      cd mirror.git
+
+      git push --atomic --prune \
+        git@github.com:ymelois/get-oodle-lib.git \
+        '+refs/heads/*:refs/heads/*' \
+        '+refs/tags/*:refs/tags/*'
